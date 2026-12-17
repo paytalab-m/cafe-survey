@@ -223,8 +223,8 @@ const PAGES = [
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
   { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
 ];
-// 3-1, 3-2에서 '가끔 줄 있음'이나 '거의 매번 줄 있음'을 하나라도 고르면 B 섹션 진행
-const sawQueue = () => ['Q3-1', 'Q3-2'].some(id => answers[id] && Object.values(answers[id]).some(v => v === '가끔 줄 있음' || v === '거의 매번 줄 있음'));
+// 3-1, 3-2에서 '이 시간엔 안 감'이 아닌 답이 하나라도 있으면 B 섹션 진행 (전부 '안 감'이면 C로)
+const sawQueue = () => ['Q3-1', 'Q3-2'].some(id => answers[id] && Object.values(answers[id]).some(v => v && v !== '이 시간엔 안 감'));
 const PAGE_MAP = {}; PAGES.forEach((p, i) => { p.idx = i; PAGE_MAP[p.id] = p; });
 const opt = o => (typeof o === 'string') ? { label: o } : o;
 
