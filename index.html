@@ -169,7 +169,7 @@ const SECTIONS = {
        note: '<b>줄이 있었던 때</b>를 떠올리며, 그 카페에서 본 <b>다른 손님들의 모습</b>을 기준으로 답해 주세요.' },
   C: { tag: 'C. 음료를 기다리는 손님', basis: '다른 손님 모습 기준' },
   D: { tag: 'D. 먹고 갈 때', basis: '본인 경험',
-       note: '예쁜 감성 카페가 아니라, <b>메가커피나 컴포즈커피처럼 프랜차이즈 느낌</b>이고 내부 테이블이 아주 많지는 않은 카페를 기준으로 답해 주세요.' },
+       note: '예쁜 감성 카페가 아니라, <b>메가커피나 컴포즈커피처럼 프랜차이즈거나 근처 개인 카페</b>를 기준으로 답해 주세요.' },
   E: { tag: 'E. 자유 의견' }
 };
 const ETC = { label: '기타', etc: true };
@@ -240,7 +240,7 @@ function startSurvey() {
 // ═══════════ 렌더링 ═══════════
 function renderPage(id) {
   const p = PAGE_MAP[id], sec = SECTIONS[p.sec];
-  const basis = p.basis || sec.basis;
+  const basis = null; // 기준 태그는 표시하지 않음
   let h = `<div class="step active"><div class="card">`;
   if (basis || p.optional) {
     h += `<div class="q-head">`;
