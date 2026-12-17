@@ -221,7 +221,7 @@ const PAGES = [
     text: '주문하기 전에 미리 QR이 눈에 띄고, 찍게 만들 수 있는 방법이 있을까요?',
     hint: '키오스크나 카운터에서 주문하기 전에 미리 QR로 주문하게 하는 게 목표예요. 그런데 QR을 붙일 수 있는 곳은 대부분 키오스크나 카운터 바로 옆이라, 거기까지 온 손님은 QR을 찍기보다 바로 앞이나 다음 차례라서 원래 방식으로 주문하게 돼요 😢<br><span class="hl">주문 전에 미리 보이고 행동을 이끌 수 있는 QR 노출 방법이라면 무엇이든 자유롭게 알려 주세요!</span>',
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
-  { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
+  { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 세 분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
 ];
 // 3-1, 3-2에서 '이 시간엔 안 감'이 아닌 답이 하나라도 있으면 B 섹션 진행 (전부 '안 감'이면 C로)
 const sawQueue = () => ['Q3-1', 'Q3-2'].some(id => answers[id] && Object.values(answers[id]).some(v => v && v !== '이 시간엔 안 감'));
