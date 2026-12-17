@@ -48,6 +48,7 @@ body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFo
 .q-text{font-size:17px;font-weight:700;line-height:1.6;letter-spacing:-.025em;word-break:keep-all}
 .q-hint{font-size:13px;color:var(--brown-60);margin-top:6px;line-height:1.6;word-break:keep-all}
 .q-gap{height:24px}
+.q-hint .hl{display:inline;background:linear-gradient(transparent 50%,var(--yellow-25) 50%);color:var(--brown);font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sec-note{background:var(--brown-03);border-radius:var(--rs);padding:14px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.7;word-break:keep-all}
 .sec-note b{font-weight:800}
 .opts{display:flex;flex-direction:column;gap:10px}
@@ -218,7 +219,7 @@ const PAGES = [
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
   { id: 'Q13', sec: 'E', type: 'long',
     text: '주문하기 전에 미리 QR이 눈에 띄고, 찍게 만들 수 있는 방법이 있을까요?',
-    hint: '키오스크나 카운터에서 주문하기 전에 미리 QR로 주문하게 하는 게 목표예요. 그런데 QR을 붙일 수 있는 곳은 대부분 키오스크나 카운터 바로 옆이라, 거기까지 온 손님은 QR을 찍기보다 바로 앞이나 다음 차례라서 원래 방식으로 주문하게 돼요 😢<br>주문 전에 미리 보이고 행동을 이끌 수 있는 QR 노출 방법이라면 무엇이든 자유롭게 알려 주세요!',
+    hint: '키오스크나 카운터에서 주문하기 전에 미리 QR로 주문하게 하는 게 목표예요. 그런데 QR을 붙일 수 있는 곳은 대부분 키오스크나 카운터 바로 옆이라, 거기까지 온 손님은 QR을 찍기보다 바로 앞이나 다음 차례라서 원래 방식으로 주문하게 돼요 😢<br><span class="hl">주문 전에 미리 보이고 행동을 이끌 수 있는 QR 노출 방법이라면 무엇이든 자유롭게 알려 주세요!</span>',
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
   { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
 ];
