@@ -191,39 +191,39 @@ const PAGES = [
     skipIf: () => answers['Q2-2'] === '주말', rows: WEEKDAY_ROWS, cols: TIME_COLS },
   { id: 'Q3-2', sec: 'A', type: 'grid', text: '<b>주말</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
     skipIf: () => answers['Q2-2'] === '평일', rows: TIME_ROWS, cols: TIME_COLS },
-  { id: 'Q4', sec: 'A', type: 'radio', text: '그 카페에서 줄 선 손님을 본 적이 있나요?',
-    options: [{ label: '있음' }, { label: '없음', next: 'Q8' }] },
 
-  { id: 'Q5', sec: 'B', type: 'radio', text: '줄 선 손님들은 대부분 무엇을 기다리고 있었나요?',
+  { id: 'Q4', sec: 'B', skipIf: () => !sawQueue(), type: 'radio', text: '줄 선 손님들은 대부분 무엇을 기다리고 있었나요?',
     options: ['주문하려고', '주문 후 음료를 받으려고', '둘 다 섞여 있음', '잘 모르겠음', ETC] },
-  { id: 'Q5-1', sec: 'B', type: 'radio', text: '주문하려는 손님과 음료를 받으려는 손님은 대략 어느 비율인가요?',
-    skipIf: () => answers['Q5'] !== '둘 다 섞여 있음',
+  { id: 'Q4-1', sec: 'B', type: 'radio', text: '주문하려는 손님과 음료를 받으려는 손님은 대략 어느 비율인가요?',
+    skipIf: () => !sawQueue() || answers['Q4'] !== '둘 다 섞여 있음',
     options: ['주문하려는 손님이 훨씬 많음 (7:3 이상)', '비슷함 (5:5 정도)', '음료를 받으려는 손님이 훨씬 많음 (3:7 이하)', '잘 모르겠음'] },
-  { id: 'Q6', sec: 'B', type: 'radio', text: '줄은 보통 몇 명인가요?',
+  { id: 'Q5', sec: 'B', skipIf: () => !sawQueue(), type: 'radio', text: '줄은 보통 몇 명인가요?',
     options: ['1~2명', '3~4명', '5~6명', '7명 이상', ETC] },
-  { id: 'Q7', sec: 'B', type: 'checkbox', text: '줄 선 손님들은 주로 무엇을 하나요?', hint: '자주 보이는 모습을 모두 골라 주세요.',
+  { id: 'Q6', sec: 'B', skipIf: () => !sawQueue(), type: 'checkbox', text: '줄 선 손님들은 주로 무엇을 하나요?', hint: '자주 보이는 모습을 모두 골라 주세요.',
     options: ['휴대폰을 봄', '메뉴판이나 키오스크 화면을 봄', '영수증이나 접수증을 봄', '주변을 둘러봄', '일행과 대화', { label: '잘 모르겠음', exclusive: true }, ETC] },
 
-  { id: 'Q8', sec: 'C', type: 'radio', text: '주문한 손님들이 음료를 받기까지 얼마나 기다리는 것 같나요?',
+  { id: 'Q7', sec: 'C', type: 'radio', text: '주문한 손님들이 음료를 받기까지 얼마나 기다리는 것 같나요?',
     options: ['1분 이내', '1~3분', '3~5분', '5분 이상', '잘 모르겠음', ETC] },
-  { id: 'Q9', sec: 'C', type: 'radio', text: '음료를 기다리는 손님들은 주로 어디에 있나요?', hint: '가장 많은 곳 하나만 골라 주세요.',
+  { id: 'Q8', sec: 'C', type: 'radio', text: '음료를 기다리는 손님들은 주로 어디에 있나요?', hint: '가장 많은 곳 하나만 골라 주세요.',
     options: ['픽업대 바로 앞', '픽업대 근처 벽이나 창가', '키오스크나 카운터 근처', '자리에 앉아서', '매장 밖', '잘 모르겠음', ETC] },
-  { id: 'Q10', sec: 'C', type: 'radio', basis: '본인 경험', text: '본인이 음료를 기다릴 때 가장 많이 드는 생각은 무엇인가요?', hint: '하나만 골라 주세요.',
+  { id: 'Q9', sec: 'C', type: 'radio', basis: '본인 경험', text: '본인이 음료를 기다릴 때 가장 많이 드는 생각은 무엇인가요?', hint: '하나만 골라 주세요.',
     options: ['내 거 만들고 있나', '번호나 메뉴명을 부를 때 놓칠까', '빨리 받고 다음 갈 곳', '처음 시킨 메뉴가 맛있을까', '그냥 휴대폰 봄', ETC] },
 
-  { id: 'Q11', sec: 'D', type: 'radio', text: '카페에서 먹고 갈 때 보통 어떻게 하나요?',
-    options: ['거의 항상 자리 먼저 잡고 주문', '거의 항상 주문 먼저 하고 자리', '상황에 따라 다름', { label: '거의 테이크아웃만 함', next: 'Q13' }, ETC] },
-  { id: 'Q12', sec: 'D', type: 'checkbox', text: '자리를 먼저 잡게 되는 상황은 언제인가요?', hint: '해당하는 것을 모두 골라 주세요.',
+  { id: 'Q10', sec: 'D', type: 'radio', text: '카페에서 먹고 갈 때 보통 어떻게 하나요?',
+    options: ['거의 항상 자리 먼저 잡고 주문', '거의 항상 주문 먼저 하고 자리', '상황에 따라 다름', { label: '거의 테이크아웃만 함', next: 'Q12' }, ETC] },
+  { id: 'Q11', sec: 'D', type: 'checkbox', text: '자리를 먼저 잡게 되는 상황은 언제인가요?', hint: '해당하는 것을 모두 골라 주세요.',
     options: ['일행이 4명 이상일 때', '자리가 부족해 보일 때', '짐이 많을 때', '외투를 벗어야 할 때', '카페에서 자리를 먼저 잡으라고 안내해서', { label: '자리를 먼저 잡은 적 없음', exclusive: true }, ETC] },
 
-  { id: 'Q13', sec: 'E', type: 'long', text: '그 카페에서 손님들이 주문하거나 기다리며 불편해 보였던 점이 있나요?',
+  { id: 'Q12', sec: 'E', type: 'long', text: '그 카페에서 손님들이 주문하거나 기다리며 불편해 보였던 점이 있나요?',
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
-  { id: 'Q14', sec: 'E', type: 'long',
+  { id: 'Q13', sec: 'E', type: 'long',
     text: '주문하기 전에 미리 QR이 눈에 띄고, 찍게 만들 수 있는 방법이 있을까요?',
     hint: '키오스크나 카운터에서 주문하기 전에 미리 QR로 주문하게 하는 게 목표예요. 그런데 QR을 붙일 수 있는 곳은 대부분 키오스크나 카운터 바로 옆이라, 거기까지 온 손님은 QR을 찍기보다 바로 앞이나 다음 차례라서 원래 방식으로 주문하게 돼요 😢<br>주문 전에 미리 보이고 행동을 이끌 수 있는 QR 노출 방법이라면 무엇이든 자유롭게 알려 주세요!',
     placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
   { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
 ];
+// 3-1, 3-2에서 '가끔 줄 있음'이나 '거의 매번 줄 있음'을 하나라도 고르면 B 섹션 진행
+const sawQueue = () => ['Q3-1', 'Q3-2'].some(id => answers[id] && Object.values(answers[id]).some(v => v === '가끔 줄 있음' || v === '거의 매번 줄 있음'));
 const PAGE_MAP = {}; PAGES.forEach((p, i) => { p.idx = i; PAGE_MAP[p.id] = p; });
 const opt = o => (typeof o === 'string') ? { label: o } : o;
 
