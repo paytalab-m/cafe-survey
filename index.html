@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>카페 이용 모습 설문</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --yellow:#FCD20B;--yellow-10:rgba(252,210,11,.10);--yellow-15:rgba(252,210,11,.15);
+  --yellow-25:rgba(252,210,11,.25);--yellow-50:rgba(252,210,11,.50);
+  --brown:#452614;--brown-80:rgba(69,38,20,.80);--brown-60:rgba(69,38,20,.60);
+  --brown-40:rgba(69,38,20,.40);--brown-20:rgba(69,38,20,.20);--brown-10:rgba(69,38,20,.10);
+  --brown-06:rgba(69,38,20,.06);--brown-03:rgba(69,38,20,.03);
+  --bg:#F7F6F3;--card:#FFFFFF;--error:#E53935;--error-bg:rgba(229,57,53,.06);--r:16px;--rs:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--brown);min-height:100dvh;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+.prog-wrap{position:fixed;top:0;left:0;right:0;height:3px;background:var(--brown-06);z-index:100}
+.prog-fill{height:100%;background:var(--yellow);transition:width .6s cubic-bezier(.25,1,.5,1);width:0%}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--brown-06)}
+.topbar h1{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:440px;margin:0 auto;padding:24px 20px 140px}
+.step{display:none}
+.step.active{display:block;animation:fadeUp .4s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border-radius:var(--r);padding:30px 22px;box-shadow:0 1px 3px rgba(69,38,20,.04),0 4px 16px rgba(69,38,20,.02);border:1px solid var(--brown-06)}
+
+/* intro */
+.intro-tag{display:inline-flex;background:var(--yellow-15);font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+.intro-title{font-size:21px;font-weight:800;line-height:1.45;letter-spacing:-.04em;margin-bottom:20px;word-break:keep-all}
+.intro-desc{font-size:14px;color:var(--brown-80);line-height:1.75;margin-bottom:12px;word-break:keep-all}
+.intro-desc strong{color:var(--brown);font-weight:700}
+.guide-box{background:var(--brown-03);border-radius:var(--rs);padding:16px;margin:18px 0 6px;font-size:13.5px;line-height:1.7;word-break:keep-all}
+.guide-box b{font-weight:800}
+.guide-box ul{margin:8px 0 0 18px}
+.guide-box li{margin-bottom:4px}
+.gift{background:var(--yellow-15);border:1px solid var(--yellow-25);border-radius:var(--rs);padding:14px 16px;margin-top:12px;font-size:13.5px;line-height:1.65;word-break:keep-all}
+.intro-time{font-size:12px;color:var(--brown-40);margin-top:14px;font-weight:500;text-align:center}
+.btn-start{width:100%;padding:18px;font-size:16px;margin-top:20px;border-radius:var(--rs);background:var(--brown);color:#fff}
+
+/* question */
+.q-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sec-tag{font-size:11.5px;font-weight:800;color:var(--brown);background:var(--yellow-15);padding:4px 10px;border-radius:20px}
+.basis-tag{font-size:11.5px;font-weight:700;color:var(--brown-60);background:var(--brown-06);padding:4px 10px;border-radius:20px}
+.opt-tag{font-size:11.5px;font-weight:700;color:#1f7a4d;background:rgba(31,122,77,.08);padding:4px 10px;border-radius:20px}
+.q-num{font-size:12px;font-weight:700;color:var(--brown-60);letter-spacing:.04em;margin-bottom:8px}
+.q-text{font-size:17px;font-weight:700;line-height:1.6;letter-spacing:-.025em;word-break:keep-all}
+.q-hint{font-size:13px;color:var(--brown-60);margin-top:6px;line-height:1.6;word-break:keep-all}
+.q-gap{height:24px}
+.sec-note{background:var(--brown-03);border-radius:var(--rs);padding:14px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.7;word-break:keep-all}
+.sec-note b{font-weight:800}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt-label{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1.5px solid var(--brown-06);border-radius:var(--rs);font-size:15px;line-height:1.5;transition:all .2s ease;word-break:keep-all;user-select:none;-webkit-user-select:none;background:var(--card)}
+.opt-label:active{transform:scale(.985)}
+.opt input:checked+.opt-label{border-color:var(--yellow);background:var(--yellow-10);font-weight:600;box-shadow:0 0 0 1px var(--yellow-50)}
+.ind{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brown-10);background:var(--brown-03);display:flex;align-items:center;justify-content:center;transition:all .2s ease;margin-top:1px}
+.ind.sq{border-radius:6px}
+.opt input:checked+.opt-label .ind{border-color:var(--yellow);background:var(--yellow)}
+.opt input[type=radio]:checked+.opt-label .ind::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--brown)}
+.opt input[type=checkbox]:checked+.opt-label .ind::after{content:'✓';font-size:13px;font-weight:800;color:var(--brown)}
+.etc-wrap{display:none;margin-top:8px}
+.etc-wrap.show{display:block;animation:fadeUp .25s ease}
+.etc-ta,.free-ta,.short-in{width:100%;padding:14px 16px;border:1.5px solid var(--brown-06);border-radius:var(--rs);font-family:inherit;font-size:14px;resize:none;outline:none;transition:all .2s ease;background:var(--brown-03);color:var(--brown);line-height:1.6}
+.etc-ta{min-height:72px}
+.free-ta{font-size:15px;min-height:150px}
+.short-in{font-size:15px;min-height:54px}
+.etc-ta::placeholder,.free-ta::placeholder,.short-in::placeholder{color:var(--brown-20)}
+.etc-ta:focus,.free-ta:focus,.short-in:focus{border-color:var(--yellow);background:var(--card);box-shadow:0 0 0 3px var(--yellow-25)}
+
+/* grid */
+.grid-row{border:1.5px solid var(--brown-06);border-radius:var(--rs);padding:14px;margin-bottom:10px;transition:border-color .2s}
+.grid-row.done{border-color:var(--yellow-50)}
+.grid-row-title{font-size:14.5px;font-weight:800;margin-bottom:10px}
+.grid-cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{position:relative}
+.cell input{position:absolute;opacity:0;pointer-events:none}
+.cell label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px;border:1.5px solid var(--brown-06);border-radius:10px;font-size:13px;line-height:1.35;cursor:pointer;word-break:keep-all;background:var(--card);transition:all .2s}
+.cell input:checked+label{border-color:var(--yellow);background:var(--yellow-10);font-weight:700}
+
+.val-msg{display:none;align-items:center;gap:6px;margin-top:18px;padding:12px 14px;background:var(--error-bg);border-radius:10px;font-size:13px;color:var(--error);font-weight:600;animation:shake .35s ease}
+.val-msg.show{display:flex}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(247,246,243,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--brown-06);padding:14px 20px;padding-bottom:calc(28px + env(safe-area-inset-bottom));z-index:50;display:none}
+.nav-inner{max-width:440px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav-spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:14px 26px;border-radius:var(--rs);font-family:inherit;font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .2s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--brown);color:#fff}
+.btn-ghost{background:transparent;color:var(--brown-40)}
+
+/* store bottom sheet */
+.store-pick{width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--brown-06);border-radius:var(--rs);background:var(--brown-03);font-family:inherit;font-size:15px;color:var(--brown);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:all .2s}
+.store-pick.on{border-color:var(--yellow);background:var(--yellow-10)}
+.store-pick .ph{color:var(--brown-40);font-weight:500}
+.store-pick .nm{font-weight:700}
+.store-pick .ad{font-size:12.5px;color:var(--brown-60)}
+.store-pick .chg{font-size:12px;color:var(--brown-40);font-weight:600;margin-top:4px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;height:85dvh;background:var(--card);border-radius:20px 20px 0 0;z-index:201;transform:translateY(100%);transition:transform .3s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;padding:10px 20px calc(16px + env(safe-area-inset-bottom))}
+.sheet.open{transform:translateY(0)}
+.sheet-handle{width:40px;height:4px;border-radius:2px;background:var(--brown-10);margin:0 auto 14px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-title{font-size:17px;font-weight:800}
+.sheet-x{border:none;background:none;font-size:18px;color:var(--brown-40);cursor:pointer;padding:4px 8px}
+.sheet-search{width:100%;padding:14px 16px;border:1.5px solid var(--yellow);border-radius:var(--rs);font-family:inherit;font-size:16px;outline:none;box-shadow:0 0 0 3px var(--yellow-25);color:var(--brown)}
+.sheet-search::placeholder{color:var(--brown-20)}
+.sheet-list{flex:1;overflow-y:auto;margin:10px -4px 10px;-webkit-overflow-scrolling:touch}
+.sheet-item{display:block;width:100%;text-align:left;border:none;background:none;font-family:inherit;padding:13px 8px;border-bottom:1px solid var(--brown-06);cursor:pointer;color:var(--brown)}
+.sheet-item:active{background:var(--yellow-10)}
+.sheet-item .nm{font-size:15px;font-weight:700}
+.sheet-item .ad{font-size:12.5px;color:var(--brown-60);margin-top:3px}
+.sheet-empty{padding:28px 8px;text-align:center;font-size:13.5px;color:var(--brown-40);line-height:1.7;word-break:keep-all}
+.sheet-more{padding:10px 8px;font-size:12px;color:var(--brown-40);text-align:center}
+.sheet-manual{width:100%;padding:15px;border:1.5px dashed var(--brown-20);border-radius:var(--rs);background:var(--brown-03);font-family:inherit;font-size:14px;font-weight:700;color:var(--brown-80);cursor:pointer}
+.end-card{text-align:center;padding:52px 24px}
+.end-icon{font-size:52px;margin-bottom:18px;display:block}
+.end-title{font-size:20px;font-weight:800;margin-bottom:10px;letter-spacing:-.03em}
+.end-desc{font-size:14px;color:var(--brown-80);line-height:1.8;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+<header class="topbar"><h1>카페 이용 모습 설문</h1></header>
+
+<div class="wrap">
+  <div id="qWrap"></div>
+
+  <div class="step" id="step-end">
+    <div class="card end-card">
+      <span class="end-icon">🙌</span>
+      <div class="end-title">제출이 완료되었어요!</div>
+      <div class="end-desc">바쁘신 와중에 시간 내어 답변해 주셔서 감사합니다.<br>남겨 주신 내용은 홍보물 위치와 문구를 정하는 데 꼼꼼히 활용할게요.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head"><div class="sheet-title">자주 가는 카페 찾기</div><button class="sheet-x" onclick="closeSheet()">✕</button></div>
+  <input type="search" class="sheet-search" id="sheetQ" placeholder="매장명이나 주소로 검색 (예: 메가 서면)" oninput="onSearch()" autocomplete="off">
+  <div class="sheet-list" id="sheetList"></div>
+  <button class="sheet-manual" onclick="pickManual()">찾는 카페가 없어요 → 직접 입력할게요</button>
+</div>
+
+<div class="nav" id="nav"><div class="nav-inner">
+  <button class="btn btn-ghost" id="btnPrev" onclick="goPrev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> 이전</button>
+  <div class="nav-spacer"></div>
+  <button class="btn btn-primary" id="btnNext" onclick="goNext()">다음</button>
+</div></div>
+
+<script>
+// 배포한 Apps Script 웹 앱 URL을 넣어 주세요
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvriidCRcRa3Lel5RyCxuigGWICPvjixjFbHg62yq74n4PKwH9U73LVlmDyKjlQm1f/exec';
+
+const sid = 'S_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+const channel = new URLSearchParams(location.search).get('channel') || '';
+
+// ═══════════ 섹션 ═══════════
+const SECTIONS = {
+  A: { tag: 'A. 자주 가는 카페' },
+  B: { tag: 'B. 줄 선 손님', basis: '다른 손님 모습 기준',
+       note: '<b>줄이 있었던 때</b>를 떠올리며, 그 카페에서 본 <b>다른 손님들의 모습</b>을 기준으로 답해 주세요.' },
+  C: { tag: 'C. 음료를 기다리는 손님', basis: '다른 손님 모습 기준' },
+  D: { tag: 'D. 먹고 갈 때', basis: '본인 경험',
+       note: '예쁜 감성 카페가 아니라, <b>메가커피나 컴포즈커피처럼 프랜차이즈 느낌</b>이고 내부 테이블이 아주 많지는 않은 카페를 기준으로 답해 주세요.' },
+  E: { tag: 'E. 자유 의견' }
+};
+const ETC = { label: '기타', etc: true };
+const TIME_ROWS = [{ key: '아침', label: '아침' }, { key: '점심', label: '점심' }, { key: '오후저녁', label: '오후·저녁' }];
+const TIME_COLS = ['이 시간엔 안 감', '줄 거의 없음', '가끔 줄 있음', '거의 매번 줄 있음'];
+
+// ═══════════ 문항 ═══════════
+const PAGES = [
+  { id: 'Q1', sec: 'A', type: 'radio', text: '그 카페는 어느 지역에 있나요?',
+    hint: '가장 자주 가는 테이크아웃 카페 한 곳(메가커피, 컴포즈커피처럼 프랜차이즈 혹은 개인카페)을 떠올리며 답해 주세요.',
+    options: ['서울', '부산', ETC] },
+  { id: 'Q1-2', sec: 'A', type: 'store', text: '그 카페는 어디인가요?', hint: '눌러서 매장명이나 주소로 검색해 주세요. 목록에 없으면 직접 입력할 수 있어요.' },
+  { id: 'Q2-1', sec: 'A', type: 'radio', text: '본인은 그 카페에서 주로 어떻게 주문하나요?',
+    options: ['패스오더로 미리 주문', '밖에 있는 키오스크', '매장 안 키오스크', '카운터에서 직원에게', ETC] },
+  { id: 'Q2-2', sec: 'A', type: 'radio', text: '그 카페의 다른 손님들은 주로 어떻게 주문하나요?', hint: '가장 많이 보이는 방식 하나만 골라 주세요.',
+    options: ['밖에 있는 키오스크', '매장 안 키오스크', '카운터에서 직원에게', '패스오더로 미리 주문', '다른 앱이나 웹으로 미리 주문', '잘 모르겠음', ETC] },
+  { id: 'Q2-3', sec: 'A', type: 'radio', text: '그 카페에는 주로 언제 가나요?',
+    options: ['평일 위주', '주말 위주', '평일, 주말 비슷하게'] },
+  { id: 'Q3-1', sec: 'A', type: 'grid', text: '<b>평일</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
+    skipIf: () => answers['Q2-3'] === '주말 위주', rows: TIME_ROWS, cols: TIME_COLS },
+  { id: 'Q3-2', sec: 'A', type: 'grid', text: '<b>주말</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
+    skipIf: () => answers['Q2-3'] === '평일 위주', rows: TIME_ROWS, cols: TIME_COLS },
+  { id: 'Q4', sec: 'A', type: 'radio', text: '그 카페에서 줄 선 손님을 본 적이 있나요?',
+    options: [{ label: '있음' }, { label: '없음', next: 'Q9' }] },
+
+  { id: 'Q5', sec: 'B', type: 'radio', text: '줄 선 손님들은 무엇을 기다리고 있었나요?',
+    options: ['주문하려고', '주문 후 음료를 받으려고', '둘 다 섞여 있음', '잘 모르겠음', ETC] },
+  { id: 'Q6', sec: 'B', type: 'radio', text: '줄은 보통 몇 명인가요?',
+    options: ['1~2명', '3~4명', '5~6명', '7명 이상', ETC] },
+  { id: 'Q7', sec: 'B', type: 'radio', text: '줄의 끝은 어디까지 이어지나요?',
+    options: ['가게 밖 길까지', '매장 입구 안쪽까지', '키오스크나 카운터 바로 앞에서 끝남', ETC] },
+  { id: 'Q8', sec: 'B', type: 'radio', text: '줄 선 손님들은 주로 무엇을 하나요?', hint: '가장 많이 보이는 모습 하나만 골라 주세요.',
+    options: ['휴대폰을 봄', '메뉴판이나 키오스크 화면을 봄', '영수증이나 접수증을 봄', '주변을 둘러봄', '일행과 대화', '잘 모르겠음', ETC] },
+
+  { id: 'Q9', sec: 'C', type: 'radio', text: '주문한 손님들이 음료를 받기까지 얼마나 기다리는 것 같나요?',
+    options: ['1분 이내', '1~3분', '3~5분', '5분 이상', '잘 모르겠음', ETC] },
+  { id: 'Q10', sec: 'C', type: 'radio', text: '음료를 기다리는 손님들은 주로 어디에 있나요?', hint: '가장 많은 곳 하나만 골라 주세요.',
+    options: ['픽업대 바로 앞', '픽업대 근처 벽이나 창가', '키오스크나 카운터 근처', '자리에 앉아서', '매장 밖', '잘 모르겠음', ETC] },
+  { id: 'Q11', sec: 'C', type: 'radio', basis: '본인 경험', text: '본인이 음료를 기다릴 때 가장 많이 드는 생각은 무엇인가요?', hint: '하나만 골라 주세요.',
+    options: ['내 거 만들고 있나', '번호나 메뉴명을 부를 때 놓칠까', '빨리 받고 다음 갈 곳', '처음 시킨 메뉴가 맛있을까', '그냥 휴대폰 봄', ETC] },
+
+  { id: 'Q12', sec: 'D', type: 'radio', text: '카페에서 먹고 갈 때 보통 어떻게 하나요?',
+    options: ['거의 항상 자리 먼저 잡고 주문', '거의 항상 주문 먼저 하고 자리', '상황에 따라 다름', { label: '거의 테이크아웃만 함', next: 'Q14' }, ETC] },
+  { id: 'Q13', sec: 'D', type: 'checkbox', text: '자리를 먼저 잡게 되는 상황은 언제인가요?', hint: '해당하는 것을 모두 골라 주세요.',
+    options: ['일행이 4명 이상일 때', '자리가 부족해 보일 때', '짐이 많을 때', '외투를 벗어야 할 때', '카페에서 자리를 먼저 잡으라고 안내해서', { label: '자리를 먼저 잡은 적 없음', exclusive: true }, ETC] },
+
+  { id: 'Q14', sec: 'E', type: 'long', optional: true, text: '그 카페에서 손님들이 주문하거나 기다리며 불편해 보였던 점이 있나요?',
+    placeholder: '자유롭게 적어 주세요.' },
+  { id: 'Q15', sec: 'E', type: 'long', optional: true, text: '그 카페에서 기존 주문 수단이 아닌, 홍보물 QR코드로 바로 패스오더 웹 주문을 하게 하려면 어디에 어떤 안내가 있으면 좋을까요?',
+    placeholder: '예: 줄 서는 입구 옆에 "줄 서지 말고 여기서 바로 주문" 같은 안내' },
+  { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
+];
+const PAGE_MAP = {}; PAGES.forEach((p, i) => { p.idx = i; PAGE_MAP[p.id] = p; });
+const opt = o => (typeof o === 'string') ? { label: o } : o;
+
+// ═══════════ 상태 ═══════════
+let answers = {}, history = [], currentId = PAGES[0].id;
+
+function startSurvey() {
+  document.getElementById('nav').style.display = 'block';
+  history = [PAGES[0].id]; currentId = PAGES[0].id;
+  saveData('_SESSION_START');
+  renderPage(currentId);
+}
+
+// ═══════════ 렌더링 ═══════════
+function renderPage(id) {
+  const p = PAGE_MAP[id], sec = SECTIONS[p.sec];
+  const basis = p.basis || sec.basis;
+  let h = `<div class="step active"><div class="card">`;
+  if (basis || p.optional) {
+    h += `<div class="q-head">`;
+    if (basis) h += `<span class="basis-tag">${basis}</span>`;
+    if (p.optional) h += `<span class="opt-tag">선택</span>`;
+    h += `</div>`;
+  }
+  if (sec.note && isFirstOfSection(p)) h += `<div class="sec-note">${sec.note}</div>`;
+  h += `<div class="q-num">${p.id === '이름' ? '' : p.id.replace('Q', 'Q')}</div><div class="q-text">${p.text}</div>`;
+  if (p.hint) h += `<div class="q-hint">${p.hint}</div>`;
+  h += `<div class="q-gap"></div>`;
+
+  if (p.type === 'radio' || p.type === 'checkbox') {
+    const t = p.type;
+    h += `<div class="opts">`;
+    p.options.map(opt).forEach((o, i) => {
+      h += `<div class="opt"><input type="${t}" name="${id}" id="${id}_${i}" value="${o.label}" ${o.etc ? 'data-etc="1"' : ''} ${o.exclusive ? 'data-ex="1"' : ''} onchange="onChg('${id}', this)">`;
+      h += `<label class="opt-label" for="${id}_${i}"><span class="ind ${t === 'checkbox' ? 'sq' : ''}"></span><span>${o.label}${o.etc ? ' (직접 입력)' : ''}</span></label></div>`;
+      if (o.etc) h += `<div class="etc-wrap" id="${id}_ew"><textarea class="etc-ta" id="${id}_et" placeholder="직접 입력해 주세요" oninput="hideVal('${id}')"></textarea></div>`;
+    });
+    h += `</div>`;
+  } else if (p.type === 'grid') {
+    p.rows.forEach(r => {
+      h += `<div class="grid-row" id="${id}_row_${r.key}"><div class="grid-row-title">${r.label}</div><div class="grid-cells">`;
+      p.cols.forEach((c, ci) => {
+        const cid = `${id}_${r.key}_${ci}`;
+        h += `<div class="cell"><input type="radio" name="${id}_${r.key}" id="${cid}" value="${c}" onchange="onGrid('${id}','${r.key}')"><label for="${cid}">${c}</label></div>`;
+      });
+      h += `</div></div>`;
+    });
+  } else if (p.type === 'store') {
+    h += `<button type="button" class="store-pick" id="${id}_pick" onclick="openSheet('${id}')"></button>`;
+    h += `<div class="etc-wrap" id="${id}_ew"><input type="text" class="short-in" id="${id}_t" placeholder="카페 이름과 지점을 적어 주세요 (예: OO커피 서면점)" oninput="hideVal('${id}')"></div>`;
+  } else if (p.type === 'short') {
+    h += `<input type="text" class="short-in" id="${id}_t" placeholder="${p.placeholder || ''}" oninput="hideVal('${id}')">`;
+  } else if (p.type === 'long') {
+    h += `<textarea class="free-ta" id="${id}_t" placeholder="${p.placeholder || '자유롭게 적어 주세요.'}" oninput="hideVal('${id}')"></textarea>`;
+  }
+  h += `<div class="val-msg" id="val_${id}"></div></div></div>`;
+  document.getElementById('qWrap').innerHTML = h;
+  restoreAns(id);
+  document.getElementById('btnPrev').style.visibility = history.length <= 1 ? 'hidden' : 'visible';
+  setNextLabel(isLast(id));
+  document.getElementById('prog').style.width = Math.round((p.idx / PAGES.length) * 100) + '%';
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function isFirstOfSection(p) { return p.idx === 0 || PAGES[p.idx - 1].sec !== p.sec; }
+function isLast(id) { return PAGE_MAP[id].idx === PAGES.length - 1; }
+function setNextLabel(last) {
+  document.getElementById('btnNext').innerHTML = last
+    ? `제출하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`
+    : `다음 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+}
+
+// ═══════════ 입력 처리 ═══════════
+function onChg(id, el) {
+  const p = PAGE_MAP[id];
+  if (p.type === 'checkbox' && el.checked) {
+    document.querySelectorAll(`input[name="${id}"]`).forEach(x => {
+      if (x === el) return;
+      if (el.dataset.ex || x.dataset.ex) x.checked = false; // '없음' 선지는 다른 선지와 함께 못 고름
+    });
+  }
+  const ec = document.querySelector(`input[name="${id}"][data-etc="1"]`);
+  if (ec) document.getElementById(id + '_ew').classList.toggle('show', ec.checked);
+  hideVal(id);
+}
+function onGrid(id, key) { document.getElementById(`${id}_row_${key}`).classList.add('done'); hideVal(id); }
+function hideVal(id) { const v = document.getElementById('val_' + id); if (v) v.classList.remove('show'); }
+function showVal(id, msg) { const v = document.getElementById('val_' + id); v.innerHTML = '⚠️ ' + msg; v.classList.add('show'); }
+
+function readAns(id) {
+  const p = PAGE_MAP[id];
+  if (p.type === 'radio') {
+    const c = document.querySelector(`input[name="${id}"]:checked`);
+    return c ? c.value : null;
+  }
+  if (p.type === 'checkbox') return [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x => x.value);
+  if (p.type === 'store') {
+    if (!storePick) return null;
+    if (storePick.manual) { const t = document.getElementById(id + '_t'); return t ? t.value.trim() : ''; }
+    return storePick.n + (storePick.a ? ' / ' + storePick.a : '');
+  }
+  if (p.type === 'grid') { const o = {}; p.rows.forEach(r => { const c = document.querySelector(`input[name="${id}_${r.key}"]:checked`); o[r.key] = c ? c.value : null; }); return o; }
+  const t = document.getElementById(id + '_t'); return t ? t.value.trim() : '';
+}
+function readEtc(id) {
+  const ec = document.querySelector(`input[name="${id}"][data-etc="1"]`);
+  if (!ec || !ec.checked) return '';
+  return document.getElementById(id + '_et').value.trim();
+}
+
+function validate(id) {
+  const p = PAGE_MAP[id], a = readAns(id);
+  if (p.optional) return true;
+  if (p.type === 'radio' && !a) { showVal(id, '답변을 선택해 주세요'); return false; }
+  if (p.type === 'checkbox' && !a.length) { showVal(id, '하나 이상 선택해 주세요'); return false; }
+  if (p.type === 'grid') {
+    const miss = p.rows.filter(r => !a[r.key]).map(r => r.label);
+    if (miss.length) { showVal(id, miss.join(', ') + ' 시간대를 선택해 주세요'); return false; }
+  }
+  if (p.type === 'store' && !storePick) { showVal(id, '카페를 검색해서 골라 주세요'); return false; }
+  if (p.type === 'store' && !a) { showVal(id, '카페 이름을 입력해 주세요'); return false; }
+  if ((p.type === 'short' || p.type === 'long') && !a) { showVal(id, '답변을 입력해 주세요'); return false; }
+  if ((p.type === 'radio' || p.type === 'checkbox') && document.querySelector(`input[name="${id}"][data-etc="1"]:checked`) && !readEtc(id)) {
+    showVal(id, '기타 내용을 입력해 주세요'); return false;
+  }
+  return true;
+}
+
+function restoreAns(id) {
+  const p = PAGE_MAP[id], a = answers[id];
+  if (p.type === 'store') { renderPick(id); if (storePick && storePick.manual && a) document.getElementById(id + '_t').value = a; return; }
+  if (a == null) return;
+  if (p.type === 'radio' || p.type === 'checkbox') {
+    const vals = Array.isArray(a) ? a : [a];
+    document.querySelectorAll(`input[name="${id}"]`).forEach(x => { if (vals.includes(x.value)) x.checked = true; });
+    const ec = document.querySelector(`input[name="${id}"][data-etc="1"]`);
+    if (ec && ec.checked) { document.getElementById(id + '_ew').classList.add('show'); document.getElementById(id + '_et').value = answers[id + '_etc'] || ''; }
+  } else if (p.type === 'grid') {
+    p.rows.forEach(r => { if (!a[r.key]) return; const x = document.querySelector(`input[name="${id}_${r.key}"][value="${a[r.key]}"]`); if (x) { x.checked = true; onGrid(id, r.key); } });
+  } else {
+    document.getElementById(id + '_t').value = a;
+  }
+}
+
+// ═══════════ 이동 ═══════════
+function goNext() {
+  if (!validate(currentId)) return;
+  const p = PAGE_MAP[currentId], a = readAns(currentId);
+  answers[currentId] = a;
+  answers[currentId + '_etc'] = readEtc(currentId);
+
+  if (p.type === 'grid') p.rows.forEach(r => saveData(`${p.id}_${r.key}`, a[r.key]));
+  else if (p.type === 'store') { saveData(p.id, a); saveData(p.id + '_id', storePick.manual ? '직접입력' : storePick.i); }
+  else saveData(p.id, a, answers[currentId + '_etc']);
+
+  // 다음 문항: 선지에 next가 있으면 그쪽으로 (예: 줄 본 적 없음 → C 섹션)
+  let nextId = null;
+  if (p.type === 'radio') { const o = p.options.map(opt).find(o => o.label === a); if (o && o.next) nextId = o.next; }
+  if (!nextId && p.idx < PAGES.length - 1) nextId = PAGES[p.idx + 1].id;
+  // 조건에 안 맞는 문항은 건너뜀 (예: 평일 위주 → 주말 시간대 문항 생략)
+  while (nextId && PAGE_MAP[nextId].skipIf && PAGE_MAP[nextId].skipIf()) {
+    const ni = PAGE_MAP[nextId].idx; nextId = ni < PAGES.length - 1 ? PAGES[ni + 1].id : null;
+  }
+  if (!nextId) { finish(); return; }
+  currentId = nextId; history.push(nextId); renderPage(nextId);
+}
+
+function goPrev() {
+  if (history.length <= 1) return;
+  history.pop(); currentId = history[history.length - 1]; renderPage(currentId);
+}
+
+function finish() {
+  saveData('_SESSION_END');
+  document.getElementById('qWrap').innerHTML = '';
+  document.getElementById('nav').style.display = 'none';
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('step-end').classList.add('active');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+  if (document.getElementById('sheet').classList.contains('open')) return;
+  if (document.getElementById('nav').style.display !== 'none') { e.preventDefault(); goNext(); }
+});
+
+// ═══════════ 매장 검색 바텀시트 ═══════════
+// stores.json: [[매장ID, 매장명, 주소], ...] (index.html과 같은 위치에 둠)
+let STORES = [], storesState = 'loading', storePick = null, sheetFor = null, sheetResults = [];
+const norm = s => (s || '').toLowerCase().replace(/\s+/g, '');
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('stores.json').then(r => r.json()).then(d => {
+  STORES = d.map(([i, n, a]) => { const k = norm(n + ' ' + (a || '')); return { i, n, a: a || '', kn: norm(n), k: k + '|' + k.replace(/[a-z]/g, '') }; }); // 영문 뺀 키도 붙임 (메가MGC커피 → 메가커피로도 검색)
+  storesState = 'ready';
+}).catch(() => { storesState = 'fail'; }).finally(() => { if (sheetFor) onSearch(); });
+
+function renderPick(id) {
+  const b = document.getElementById(id + '_pick'); if (!b) return;
+  const ew = document.getElementById(id + '_ew');
+  if (!storePick) { b.className = 'store-pick'; b.innerHTML = '<span class="ph">🔍 매장명이나 주소로 검색</span>'; ew.classList.remove('show'); return; }
+  b.className = 'store-pick on';
+  if (storePick.manual) { b.innerHTML = '<span class="nm">직접 입력</span><span class="chg">눌러서 다시 검색하기</span>'; ew.classList.add('show'); }
+  else { b.innerHTML = `<span class="nm">${esc(storePick.n)}</span><span class="ad">${esc(storePick.a)}</span><span class="chg">눌러서 바꾸기</span>`; ew.classList.remove('show'); }
+}
+function openSheet(id) {
+  sheetFor = id;
+  document.getElementById('sheetBg').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+  const q = document.getElementById('sheetQ'); q.value = ''; onSearch();
+  setTimeout(() => q.focus(), 300);
+}
+function closeSheet() {
+  document.getElementById('sheetBg').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+  document.getElementById('sheetQ').blur();
+  sheetFor = null;
+}
+let searchTimer = null;
+function onSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(doSearch, 120); }
+function doSearch() {
+  const list = document.getElementById('sheetList');
+  const q = document.getElementById('sheetQ').value.trim().toLowerCase();
+  if (storesState === 'loading') { list.innerHTML = '<div class="sheet-empty">매장 목록을 불러오는 중이에요...</div>'; return; }
+  if (storesState === 'fail') { list.innerHTML = '<div class="sheet-empty">매장 목록을 불러오지 못했어요 🥲<br>아래 버튼을 눌러 직접 입력해 주세요.</div>'; return; }
+  if (!q) { list.innerHTML = '<div class="sheet-empty">매장명이나 주소를 입력해 주세요.<br>예: 메가 서면, 컴포즈 부전, 전포동</div>'; return; }
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const hit = STORES.filter(s => tokens.every(t => s.k.includes(t)));
+  const inName = s => tokens.every(t => s.kn.includes(t) || s.kn.replace(/[a-z]/g, '').includes(t));
+  hit.sort((x, y) => (inName(y) - inName(x)) || x.n.length - y.n.length);
+  sheetResults = hit.slice(0, 50);
+  if (!sheetResults.length) { list.innerHTML = '<div class="sheet-empty">검색 결과가 없어요.<br>다른 단어로 찾아보거나, 아래 버튼을 눌러 직접 입력해 주세요.</div>'; return; }
+  list.innerHTML = sheetResults.map((s, i) => `<button class="sheet-item" onclick="pickStore(${i})"><div class="nm">${esc(s.n)}</div><div class="ad">${esc(s.a)}</div></button>`).join('')
+    + (hit.length > 50 ? `<div class="sheet-more">결과가 많아요. 지역이나 지점명을 더 넣어 검색해 주세요.</div>` : '');
+}
+function pickStore(i) { const s = sheetResults[i]; storePick = { i: s.i, n: s.n, a: s.a }; const id = sheetFor; closeSheet(); renderPick(id); hideVal(id); }
+function pickManual() { storePick = { manual: true }; const id = sheetFor; closeSheet(); renderPick(id); hideVal(id); setTimeout(() => document.getElementById(id + '_t').focus(), 300); }
+
+// ═══════════ 저장 (fire-and-forget) ═══════════
+function saveData(qid, answer, etcText) {
+  if (!APPS_SCRIPT_URL) return;
+  const payload = {
+    sessionId: sid, channel, questionId: qid,
+    answer: Array.isArray(answer) ? answer.join(', ') : (answer || ''),
+    etcText: etcText || '',
+    timestamp: new Date().toISOString()
+  };
+  try {
+    const data = JSON.stringify(payload);
+    if (navigator.sendBeacon && navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([data], { type: 'text/plain;charset=utf-8' }))) return;
+    fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: data, keepalive: true });
+  } catch (e) {}
+}
+
+saveData('_PAGE_VIEW');
+startSurvey();
+</script>
+</body>
+</html>
