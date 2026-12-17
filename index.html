@@ -173,7 +173,8 @@ const SECTIONS = {
   E: { tag: 'E. 자유 의견' }
 };
 const ETC = { label: '기타', etc: true };
-const TIME_ROWS = [{ key: '아침', label: '아침' }, { key: '점심', label: '점심' }, { key: '오후저녁', label: '오후·저녁' }];
+const TIME_ROWS = [{ key: '아침', label: '아침' }, { key: '점심', label: '점심' }, { key: '오후저녁', label: '오후·저녁' }]; // 주말
+const WEEKDAY_ROWS = [{ key: '출근길', label: '아침 출근길' }, { key: '점심직후', label: '점심시간 직후' }, { key: '퇴근후', label: '퇴근 이후' }]; // 평일
 const TIME_COLS = ['이 시간엔 안 감', '줄 거의 없음', '가끔 줄 있음', '거의 매번 줄 있음'];
 
 // ═══════════ 문항 ═══════════
@@ -189,7 +190,7 @@ const PAGES = [
   { id: 'Q2-3', sec: 'A', type: 'radio', text: '그 카페에는 주로 언제 가나요?', hint: '더 자주 가는 쪽 하나만 골라 주세요.',
     options: ['평일', '주말'] },
   { id: 'Q3-1', sec: 'A', type: 'grid', text: '<b>평일</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
-    skipIf: () => answers['Q2-3'] === '주말', rows: TIME_ROWS, cols: TIME_COLS },
+    skipIf: () => answers['Q2-3'] === '주말', rows: WEEKDAY_ROWS, cols: TIME_COLS },
   { id: 'Q3-2', sec: 'A', type: 'grid', text: '<b>주말</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
     skipIf: () => answers['Q2-3'] === '평일', rows: TIME_ROWS, cols: TIME_COLS },
   { id: 'Q4', sec: 'A', type: 'radio', text: '그 카페에서 줄 선 손님을 본 적이 있나요?',
