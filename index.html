@@ -183,16 +183,14 @@ const PAGES = [
     hint: '가장 자주 가는 테이크아웃 카페 한 곳(메가커피, 컴포즈커피처럼 프랜차이즈 혹은 개인카페)을 떠올리며 답해 주세요.',
     options: ['서울', '부산', ETC] },
   { id: 'Q1-2', sec: 'A', type: 'store', text: '그 카페는 어디인가요?', hint: '눌러서 매장명이나 주소로 검색해 주세요. 목록에 없으면 직접 입력할 수 있어요.' },
-  { id: 'Q2-1', sec: 'A', type: 'radio', text: '본인은 그 카페에서 주로 어떻게 주문하나요?',
-    options: ['패스오더로 미리 주문', '밖에 있는 키오스크', '매장 안 키오스크', '카운터에서 직원에게', ETC] },
-  { id: 'Q2-2', sec: 'A', type: 'radio', text: '그 카페의 다른 손님들은 주로 어떻게 주문하나요?', hint: '가장 많이 보이는 방식 하나만 골라 주세요.',
+  { id: 'Q2-1', sec: 'A', type: 'radio', text: '그 카페의 다른 손님들은 주로 어떻게 주문하나요?', hint: '가장 많이 보이는 방식 하나만 골라 주세요.',
     options: ['밖에 있는 키오스크', '매장 안 키오스크', '카운터에서 직원에게', '패스오더로 미리 주문', '다른 앱이나 웹으로 미리 주문', '잘 모르겠음', ETC] },
-  { id: 'Q2-3', sec: 'A', type: 'radio', text: '그 카페에는 주로 언제 가나요?', hint: '더 자주 가는 쪽 하나만 골라 주세요.',
+  { id: 'Q2-2', sec: 'A', type: 'radio', text: '그 카페에는 주로 언제 가나요?', hint: '더 자주 가는 쪽 하나만 골라 주세요.',
     options: ['평일', '주말'] },
   { id: 'Q3-1', sec: 'A', type: 'grid', text: '<b>평일</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
-    skipIf: () => answers['Q2-3'] === '주말', rows: WEEKDAY_ROWS, cols: TIME_COLS },
+    skipIf: () => answers['Q2-2'] === '주말', rows: WEEKDAY_ROWS, cols: TIME_COLS },
   { id: 'Q3-2', sec: 'A', type: 'grid', text: '<b>주말</b>에 시간대별로 그 카페에서 줄 선 손님을 얼마나 보나요?', hint: '시간대마다 하나씩 골라 주세요.',
-    skipIf: () => answers['Q2-3'] === '평일', rows: TIME_ROWS, cols: TIME_COLS },
+    skipIf: () => answers['Q2-2'] === '평일', rows: TIME_ROWS, cols: TIME_COLS },
   { id: 'Q4', sec: 'A', type: 'radio', text: '그 카페에서 줄 선 손님을 본 적이 있나요?',
     options: [{ label: '있음' }, { label: '없음', next: 'Q8' }] },
 
@@ -203,8 +201,8 @@ const PAGES = [
     options: ['주문하려는 손님이 훨씬 많음 (7:3 이상)', '비슷함 (5:5 정도)', '음료를 받으려는 손님이 훨씬 많음 (3:7 이하)', '잘 모르겠음'] },
   { id: 'Q6', sec: 'B', type: 'radio', text: '줄은 보통 몇 명인가요?',
     options: ['1~2명', '3~4명', '5~6명', '7명 이상', ETC] },
-  { id: 'Q7', sec: 'B', type: 'radio', text: '줄 선 손님들은 주로 무엇을 하나요?', hint: '가장 많이 보이는 모습 하나만 골라 주세요.',
-    options: ['휴대폰을 봄', '메뉴판이나 키오스크 화면을 봄', '영수증이나 접수증을 봄', '주변을 둘러봄', '일행과 대화', '잘 모르겠음', ETC] },
+  { id: 'Q7', sec: 'B', type: 'checkbox', text: '줄 선 손님들은 주로 무엇을 하나요?', hint: '자주 보이는 모습을 모두 골라 주세요.',
+    options: ['휴대폰을 봄', '메뉴판이나 키오스크 화면을 봄', '영수증이나 접수증을 봄', '주변을 둘러봄', '일행과 대화', { label: '잘 모르겠음', exclusive: true }, ETC] },
 
   { id: 'Q8', sec: 'C', type: 'radio', text: '주문한 손님들이 음료를 받기까지 얼마나 기다리는 것 같나요?',
     options: ['1분 이내', '1~3분', '3~5분', '5분 이상', '잘 모르겠음', ETC] },
@@ -218,10 +216,12 @@ const PAGES = [
   { id: 'Q12', sec: 'D', type: 'checkbox', text: '자리를 먼저 잡게 되는 상황은 언제인가요?', hint: '해당하는 것을 모두 골라 주세요.',
     options: ['일행이 4명 이상일 때', '자리가 부족해 보일 때', '짐이 많을 때', '외투를 벗어야 할 때', '카페에서 자리를 먼저 잡으라고 안내해서', { label: '자리를 먼저 잡은 적 없음', exclusive: true }, ETC] },
 
-  { id: 'Q13', sec: 'E', type: 'long', optional: true, text: '그 카페에서 손님들이 주문하거나 기다리며 불편해 보였던 점이 있나요?',
-    placeholder: '자유롭게 적어 주세요.' },
-  { id: 'Q14', sec: 'E', type: 'long', optional: true, text: '그 카페에서 기존 주문 수단이 아닌, 홍보물 QR코드로 바로 패스오더 웹 주문을 하게 하려면 어디에 어떤 안내가 있으면 좋을까요?',
-    placeholder: '예: 줄 서는 입구 옆에 "줄 서지 말고 여기서 바로 주문" 같은 안내' },
+  { id: 'Q13', sec: 'E', type: 'long', text: '그 카페에서 손님들이 주문하거나 기다리며 불편해 보였던 점이 있나요?',
+    placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
+  { id: 'Q14', sec: 'E', type: 'long',
+    text: '주문하기 전에 미리 QR이 눈에 띄고, 찍게 만들 수 있는 방법이 있을까요?',
+    hint: '키오스크나 카운터에서 주문하기 <b>전에</b> 미리 QR로 주문하게 하는 게 목표예요. 그런데 QR을 붙일 수 있는 곳은 대부분 키오스크나 카운터 바로 옆이라, 거기까지 온 손님은 QR을 찍기보다 바로 앞이나 다음 차례인 원래 방식으로 주문하게 돼요 😢<br>주문 전에 미리 보이고 행동을 이끌 수 있는 QR 노출 방법이라면 무엇이든 자유롭게 알려 주세요!',
+    placeholder: "없으면 '없음'이라고 적어 주세요. 다른 의견도 자유롭게 적어 주세요!" },
   { id: '이름', sec: 'E', type: 'short', optional: true, text: '선물을 받으실 분의 이름을 적어 주세요.', hint: '정성껏 작성해 주신 3분께 선물을 드릴 때만 사용해요.', placeholder: '예: 홍길동' }
 ];
 const PAGE_MAP = {}; PAGES.forEach((p, i) => { p.idx = i; PAGE_MAP[p.id] = p; });
